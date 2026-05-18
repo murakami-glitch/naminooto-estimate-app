@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<!-- saved from url=(0216)file:///C:/Users/masac/Downloads/_%E3%82%A2%E3%83%97%E3%83%AA_%E3%83%8A%E3%83%9F%E3%83%8E%E3%82%AA%E3%83%88_%E5%A1%97%E8%A3%853%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E8%A6%8B%E7%A9%8D%E3%82%A2%E3%83%97%E3%83%AA_v4.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ナミノオト 3パターン見積アプリ</title>
+<meta name="description" content="株式会社ナミノオトの3パターン見積アプリ（ラジカル／シリコン／フッ素）">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="見積">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<style>
+  :root {
+    --c-bg: #f5f3ee;
+    --c-paper: #ffffff;
+    --c-ink: #1a1a1a;
+    --c-ink-soft: #4a4a4a;
+    --c-line: #d8d4c8;
+    --c-accent: #c8451f;
+    --c-accent-dark: #a3361a;
+    --c-radical: #2563a8;
+    --c-silicon: #2d8659;
+    --c-fluorine: #8b3a8b;
+    --c-warn: #b8860b;
+    --c-soft: #f0ede4;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-lg: 0 6px 24px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 0 100px;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--c-ink);
+    color: #fff;
+    padding: 20px 16px 16px;
+    border-bottom: 4px solid var(--c-accent);
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .header .subtitle {
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+  }
+  .header .accent-bar {
+    height: 2px;
+    width: 40px;
+    background: var(--c-accent);
+    margin-top: 8px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .section {
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .section-title {
+    background: var(--c-soft);
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--c-line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--c-ink);
+    color: #fff;
+    border-radius: 50%;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .section-body {
+    padding: 16px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-ink-soft);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  label .req {
+    color: var(--c-accent);
+    margin-left: 4px;
+    font-size: 11px;
+  }
+  label .hint {
+    color: var(--c-ink-soft);
+    opacity: 0.6;
+    font-weight: 400;
+    margin-left: 6px;
+    font-size: 11px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--c-line);
+    border-radius: 3px;
+    font-size: 16px;
+    background: #fefdf9;
+    font-family: inherit;
+    color: var(--c-ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--c-accent);
+    background: #fff;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* 出力方式選択 */
+  .output-mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .output-mode-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px;
+    background: #fefdf9;
+    border: 1.5px solid var(--c-line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .output-mode-item:hover { border-color: var(--c-accent); }
+  .output-mode-item input[type="radio"] {
+    margin: 2px 10px 0 0;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--c-accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .output-mode-item.active {
+    background: #fff5f1;
+    border-color: var(--c-accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .output-mode-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .output-mode-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-ink);
+    margin-bottom: 4px;
+  }
+  .output-mode-desc {
+    font-size: 11px;
+    color: var(--c-ink-soft);
+    line-height: 1.4;
+  }
+  .output-summary {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f0f7f1;
+    border-left: 3px solid var(--c-silicon);
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--c-ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .output-summary-icon {
+    color: var(--c-silicon);
+    font-weight: 700;
+  }
+
+  /* モード切替ボタン */
+  .mode-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 4px;
+    background: var(--c-soft);
+    border-radius: 4px;
+  }
+  .mode-btn {
+    padding: 10px 8px;
+    border: none;
+    background: transparent;
+    color: var(--c-ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .mode-btn.active {
+    background: var(--c-ink);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .mode-btn:not(.active):hover {
+    background: rgba(0,0,0,0.04);
+  }
+
+  /* 直接入力モード用 */
+  .direct-input-note {
+    background: #fff8e7;
+    border-left: 3px solid var(--c-warn);
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--c-ink-soft);
+    line-height: 1.5;
+  }
+
+  /* 4辺入力ビジュアル */
+  .house-diagram {
+    background: var(--c-soft);
+    border-radius: 4px;
+    padding: 24px 16px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .house-shape {
+    width: 180px;
+    height: 130px;
+    margin: 0 auto;
+    position: relative;
+    border: 2.5px solid var(--c-ink);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .house-shape::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -2px;
+    right: -2px;
+    height: 22px;
+    background: var(--c-ink);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+  .side-label {
+    position: absolute;
+    background: var(--c-accent);
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .side-1 { top: -13px; left: 50%; transform: translateX(-50%); }
+  .side-2 { top: 50%; right: -13px; transform: translateY(-50%); }
+  .side-3 { bottom: -13px; left: 50%; transform: translateX(-50%); }
+  .side-4 { top: 50%; left: -13px; transform: translateY(-50%); }
+  .diagram-note {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--c-ink-soft);
+  }
+
+  .side-input-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .side-input {
+    position: relative;
+  }
+  .side-input::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    background: var(--c-accent);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 1;
+  }
+  .side-input input {
+    padding-left: 38px;
+    padding-right: 32px;
+  }
+  .side-input::after {
+    content: "m";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--c-ink-soft);
+    pointer-events: none;
+  }
+
+  /* オプションチェックボックス */
+  .option-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 480px) {
+    .option-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .option-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: #fefdf9;
+    border: 1.5px solid var(--c-line);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .option-item:hover { border-color: var(--c-accent); }
+  .option-item input[type="checkbox"] {
+    margin: 0 10px 0 0;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--c-accent);
+    cursor: pointer;
+  }
+  .option-item.checked {
+    background: #fff5f1;
+    border-color: var(--c-accent);
+  }
+  .option-item .option-label {
+    font-size: 13px;
+    flex: 1;
+  }
+  .option-item .option-price {
+    font-size: 11px;
+    color: var(--c-ink-soft);
+    font-family: "Helvetica Neue", sans-serif;
+  }
+
+  /* 計算結果サマリ */
+  .calc-summary {
+    background: linear-gradient(180deg, #fdfbf6 0%, #f8f5ec 100%);
+    border: 1.5px solid var(--c-ink);
+    border-radius: 4px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .calc-summary h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--c-ink);
+    border-bottom: 1px solid var(--c-line);
+    padding-bottom: 8px;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+    border-bottom: 1px dotted var(--c-line);
+  }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row .label { color: var(--c-ink-soft); }
+  .calc-row .val {
+    font-family: "Helvetica Neue", sans-serif;
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+  .calc-row .val .unit {
+    font-size: 11px;
+    color: var(--c-ink-soft);
+    margin-left: 3px;
+    font-weight: 400;
+  }
+
+  /* 3パターン金額カード */
+  .pattern-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  @media (min-width: 640px) {
+    .pattern-cards { grid-template-columns: repeat(3, 1fr); }
+  }
+  .pattern-card {
+    background: var(--c-paper);
+    border: 2px solid var(--c-line);
+    border-radius: 4px;
+    padding: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pattern-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .pattern-card.radical::before { background: var(--c-radical); }
+  .pattern-card.silicon::before { background: var(--c-silicon); }
+  .pattern-card.fluorine::before { background: var(--c-fluorine); }
+
+  .pattern-card .pattern-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-top: 4px;
+  }
+  .pattern-card.radical .pattern-name { color: var(--c-radical); }
+  .pattern-card.silicon .pattern-name { color: var(--c-silicon); }
+  .pattern-card.fluorine .pattern-name { color: var(--c-fluorine); }
+
+  .pattern-card .pattern-paint {
+    font-size: 10px;
+    color: var(--c-ink-soft);
+    margin: 4px 0 8px;
+    line-height: 1.4;
+  }
+  .pattern-card .pattern-amount {
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--c-ink);
+    line-height: 1.2;
+  }
+  .pattern-card .pattern-amount .yen {
+    font-size: 12px;
+    margin-right: 2px;
+  }
+  .pattern-card .pattern-amount .tax {
+    font-size: 10px;
+    color: var(--c-ink-soft);
+    display: block;
+    margin-top: 2px;
+    font-weight: 400;
+    font-family: inherit;
+  }
+
+  /* 明細テーブル */
+  details.detail-table {
+    margin-top: 12px;
+    border-top: 1px solid var(--c-line);
+    padding-top: 12px;
+  }
+  details.detail-table summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--c-ink-soft);
+    font-weight: 600;
+    padding: 4px 0;
+    user-select: none;
+  }
+  details.detail-table summary::marker { color: var(--c-accent); }
+
+  .item-table {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 11px;
+    border-collapse: collapse;
+  }
+  .item-table th {
+    background: var(--c-soft);
+    padding: 6px 4px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 10px;
+    color: var(--c-ink-soft);
+  }
+  .item-table td {
+    padding: 5px 4px;
+    border-bottom: 1px dotted var(--c-line);
+  }
+  .item-table td.num {
+    text-align: right;
+    font-family: "Helvetica Neue", sans-serif;
+  }
+  .item-table tfoot td {
+    font-weight: 700;
+    border-top: 2px solid var(--c-ink);
+    border-bottom: none;
+    padding-top: 8px;
+  }
+
+  /* 送信ボタン */
+  .action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--c-line);
+    padding: 12px 16px;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    z-index: 100;
+  }
+  .action-bar .inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    flex: 1;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 3px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-secondary {
+    background: var(--c-soft);
+    color: var(--c-ink);
+    border: 1.5px solid var(--c-line);
+  }
+  .btn-secondary:hover { background: #e8e3d5; }
+  .btn-primary {
+    background: var(--c-accent);
+    color: #fff;
+    flex: 2;
+    box-shadow: var(--shadow-md);
+  }
+  .btn-primary:hover { background: var(--c-accent-dark); }
+  .btn-primary:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* freee送信エリア */
+  .freee-section {
+    background: #fffbf0;
+    border: 1.5px dashed var(--c-warn);
+    border-radius: 4px;
+    padding: 14px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .freee-section h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--c-warn);
+    font-weight: 700;
+  }
+  .freee-section .pre {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 3px;
+    font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .stamp {
+    display: inline-block;
+    background: var(--c-accent);
+    color: #fff;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* 警告 */
+  .alert {
+    padding: 12px 14px;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    border-left: 4px solid;
+  }
+  .alert-warn {
+    background: #fff8e1;
+    color: #6b5500;
+    border-color: var(--c-warn);
+  }
+  .alert-error {
+    background: #fef0eb;
+    color: #8b2710;
+    border-color: var(--c-accent);
+  }
+
+  /* 工事名選択 */
+  .roof-toggle-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .toggle-btn {
+    padding: 14px 12px;
+    border: 1.5px solid var(--c-line);
+    border-radius: 3px;
+    background: #fefdf9;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-ink-soft);
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .toggle-btn.active {
+    background: var(--c-ink);
+    color: #fff;
+    border-color: var(--c-ink);
+  }
+
+  .footer-info {
+    text-align: center;
+    padding: 16px;
+    font-size: 11px;
+    color: var(--c-ink-soft);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>株式会社ナミノオト</h1>
+  <div class="subtitle">3パターン同時見積アプリ｜ESTIMATE</div>
+  <div class="accent-bar"></div>
+</div>
+
+<div class="container">
+
+  <!-- お客様情報 -->
+  <div class="section">
+    <div class="section-title"><span class="num">1</span>お客様情報</div>
+    <div class="section-body">
+      <div class="field">
+        <label>お名前 <span class="req">必須</span><span class="hint">「様」は自動付与</span></label>
+        <input type="text" id="customerName" placeholder="例：山田 太郎" autocomplete="off">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>電話番号</label>
+          <input type="tel" id="customerTel" placeholder="090-0000-0000" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>発行日</label>
+          <input type="date" id="issueDate">
+        </div>
+      </div>
+      <div class="field">
+        <label>メールアドレス <span class="hint">Gmail下書きの宛先に使用</span></label>
+        <input type="email" id="customerEmail" placeholder="example@example.com" autocomplete="off" inputmode="email">
+      </div>
+      <div class="field">
+        <label>住所</label>
+        <input type="text" id="customerAddr" placeholder="例：大阪府枚方市〇〇町1-2-3" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <!-- 工事種別 -->
+  <div class="section">
+    <div class="section-title"><span class="num">2</span>工事種別</div>
+    <div class="section-body">
+      <div class="roof-toggle-group">
+        <button type="button" class="toggle-btn active" data-roof="true" id="btnRoofYes">外壁＋屋根</button>
+        <button type="button" class="toggle-btn" data-roof="false" id="btnRoofNo">外壁のみ</button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>階数</label>
+          <select id="floors">
+            <option value="2">2階建て</option>
+            <option value="3">3階建て</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>開口部控除率 <span class="hint">標準10%</span></label>
+          <select id="openingRate">
+            <option value="0.10" selected="">10%</option>
+            <option value="0.12">12%</option>
+            <option value="0.15">15%</option>
+            <option value="0.20">20%</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 面積入力（モード切替対応） -->
+  <div class="section">
+    <div class="section-title"><span class="num">3</span>面積入力</div>
+    <div class="section-body">
+
+      <!-- モード切替ボタン -->
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btnModeSides" onclick="setInputMode(&#39;sides&#39;)" type="button">📐 4辺から計算（図面なし）</button>
+        <button class="mode-btn" id="btnModeDirect" onclick="setInputMode(&#39;direct&#39;)" type="button">📋 直接入力（図面あり）</button>
+      </div>
+
+      <!-- モード1: 4辺入力 -->
+      <div id="panelSides">
+        <div class="house-diagram">
+          <div class="house-shape">
+            <div class="side-label side-1">1</div>
+            <div class="side-label side-2">2</div>
+            <div class="side-label side-3">3</div>
+            <div class="side-label side-4">4</div>
+          </div>
+          <div class="diagram-note">屋根面積 = 辺①×辺③ × 1.15</div>
+        </div>
+
+        <div class="side-input-group">
+          <div class="side-input" data-num="1">
+            <input type="number" id="side1" step="0.1" min="0" placeholder="0.0" inputmode="decimal">
+          </div>
+          <div class="side-input" data-num="2">
+            <input type="number" id="side2" step="0.1" min="0" placeholder="0.0" inputmode="decimal">
+          </div>
+          <div class="side-input" data-num="3">
+            <input type="number" id="side3" step="0.1" min="0" placeholder="0.0" inputmode="decimal">
+          </div>
+          <div class="side-input" data-num="4">
+            <input type="number" id="side4" step="0.1" min="0" placeholder="0.0" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 14px;" id="roofManualField">
+          <label>屋根面積（自動計算・手動上書き可）<span class="hint">単位：m²</span></label>
+          <input type="number" id="roofAreaManual" step="0.1" min="0" placeholder="未入力＝自動計算" inputmode="decimal">
+        </div>
+      </div>
+
+      <!-- モード2: 直接入力 -->
+      <div id="panelDirect" style="display:none;">
+        <div class="direct-input-note">
+          📋 図面から拾った数値をそのまま入力します。<br>
+          コーキング長さは外壁面積×1.4で自動計算されますが、図面値に上書きも可能です。
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>外壁面積（正味）<span class="req">必須</span><span class="hint">単位：m²</span></label>
+            <input type="number" id="wallDirect" step="0.1" min="0" placeholder="例：150" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label>屋根面積<span class="hint">単位：m² / 屋根なしは0</span></label>
+            <input type="number" id="roofDirect" step="0.1" min="0" placeholder="例：60 / 屋根なしは0" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>外周<span class="req">必須</span><span class="hint">単位：m / 足場計算用</span></label>
+            <input type="number" id="perimeterDirect" step="0.1" min="0" placeholder="例：38.7" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label>コーキング長さ<span class="hint">単位：m / 自動：外壁×1.4</span></label>
+            <input type="number" id="caulkingDirect" step="0.1" min="0" placeholder="未入力＝自動計算" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- オプション工事 -->
+  <div class="section">
+    <div class="section-title"><span class="num">4</span>オプション項目</div>
+    <div class="section-body">
+      <label style="margin-bottom: 8px;">付帯工事（チェックで含める）</label>
+      <div class="option-grid">
+        <label class="option-item checked">
+          <input type="checkbox" data-opt="suikiri" checked="">
+          <span class="option-label">水切り板金</span>
+          <span class="option-price">400/m</span>
+        </label>
+        <label class="option-item checked">
+          <input type="checkbox" data-opt="toi" checked="">
+          <span class="option-label">竪樋・横樋</span>
+          <span class="option-price">¥18,000</span>
+        </label>
+        <label class="option-item checked">
+          <input type="checkbox" data-opt="futai" checked="">
+          <span class="option-label">付帯部塗装</span>
+          <span class="option-price">¥25,000</span>
+        </label>
+        <label class="option-item checked">
+          <input type="checkbox" data-opt="frp" checked="">
+          <span class="option-label">ベランダ床FRP</span>
+          <span class="option-price">¥38,000</span>
+        </label>
+        <label class="option-item checked">
+          <input type="checkbox" data-opt="zatsu" checked="">
+          <span class="option-label">雑塗装</span>
+          <span class="option-price">¥35,000</span>
+        </label>
+        <label class="option-item checked">
+          <input type="checkbox" data-opt="crack" checked="">
+          <span class="option-label">クラック補修</span>
+          <span class="option-price">¥28,000</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" data-opt="carport">
+          <span class="option-label">カーポート脱着</span>
+          <span class="option-price">¥38,000</span>
+        </label>
+      </div>
+
+      <label style="margin: 16px 0 8px;">屋根オプション（屋根あり時のみ）</label>
+      <div class="option-grid">
+        <label class="option-item checked roof-opt">
+          <input type="checkbox" data-opt="bankin" checked="">
+          <span class="option-label">屋根板金部</span>
+          <span class="option-price">¥20,000</span>
+        </label>
+        <label class="option-item checked roof-opt">
+          <input type="checkbox" data-opt="taspacer" checked="">
+          <span class="option-label">タスペーサー</span>
+          <span class="option-price">¥12,000</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 備考欄 -->
+  <div class="section">
+    <div class="section-title"><span class="num">5</span>備考欄</div>
+    <div class="section-body">
+      <label class="option-item checked" style="display:flex;">
+        <input type="checkbox" id="remarkEnabled" checked="">
+        <span class="option-label">定型文を見積書に記載する</span>
+      </label>
+      <div class="field" style="margin-top: 12px;" id="remarkTextField">
+        <label>備考内容 <span class="hint">編集可</span></label>
+        <textarea id="remarkText" rows="3" style="width:100%; padding:12px 14px; border:1.5px solid var(--c-line); border-radius:3px; font-size:14px; background:#fefdf9; font-family:inherit; color:var(--c-ink); resize:vertical; line-height:1.6;">・下記以外の工事は別途費用かかります。</textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 出力方式・処理場所 -->
+  <div class="section">
+    <div class="section-title"><span class="num">6</span>出力方式・処理場所</div>
+    <div class="section-body">
+
+      <label style="margin-bottom: 8px;">📋 出力形式</label>
+      <div class="output-mode-grid">
+        <label class="output-mode-item active" data-output="freee">
+          <input type="radio" name="outputFormat" value="freee" checked="">
+          <div class="output-mode-content">
+            <div class="output-mode-title">📊 freee見積書</div>
+            <div class="output-mode-desc">標準・少額〜中額案件向け<br>明細1テーブル長尺形式</div>
+          </div>
+        </label>
+        <label class="output-mode-item" data-output="ods">
+          <input type="radio" name="outputFormat" value="ods">
+          <div class="output-mode-content">
+            <div class="output-mode-title">📄 ODSテンプレート版</div>
+            <div class="output-mode-desc">高額・体裁重視案件向け<br>表紙+内訳+明細の3〜5ページ構成</div>
+          </div>
+        </label>
+      </div>
+
+      <label style="margin: 16px 0 8px;">💻 処理場所</label>
+      <div class="output-mode-grid">
+        <label class="output-mode-item active" data-processor="natchan">
+          <input type="radio" name="processor" value="natchan" checked="">
+          <div class="output-mode-content">
+            <div class="output-mode-title">💬 なっちゃん</div>
+            <div class="output-mode-desc">このチャットで処理<br>API操作・データ整理が得意</div>
+          </div>
+        </label>
+        <label class="output-mode-item" data-processor="cowork">
+          <input type="radio" name="processor" value="cowork">
+          <div class="output-mode-content">
+            <div class="output-mode-title">🖥️ Cowork</div>
+            <div class="output-mode-desc">Cowork側で処理<br>ファイル操作・PDF変換が得意</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="output-summary" id="outputSummary">
+        <span class="output-summary-icon">✓</span>
+        <span id="outputSummaryText">freee見積書 を なっちゃん に処理してもらう</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 計算結果サマリ -->
+  <div class="calc-summary" id="calcSummary">
+    <h3>▎ 数量計算結果</h3>
+    <div class="calc-row">
+      <span class="label">外周</span>
+      <span class="val" id="sumPerimeter">0.00 <span class="unit">m</span></span>
+    </div>
+    <div class="calc-row">
+      <span class="label">外壁面積（正味）</span>
+      <span class="val" id="sumWall">0.00 <span class="unit">m²</span></span>
+    </div>
+    <div class="calc-row" id="rowRoof">
+      <span class="label">屋根面積</span>
+      <span class="val" id="sumRoof">0.00 <span class="unit">m²</span></span>
+    </div>
+    <div class="calc-row">
+      <span class="label">コーキング</span>
+      <span class="val" id="sumCaulking">0.00 <span class="unit">m</span></span>
+    </div>
+    <div class="calc-row">
+      <span class="label">足場</span>
+      <span class="val" id="sumScaffold">0.00 <span class="unit">m²</span></span>
+    </div>
+  </div>
+
+  <!-- 3パターン金額カード -->
+  <div class="pattern-cards">
+    <div class="pattern-card radical">
+      <div class="pattern-name">RADICAL</div>
+      <div class="pattern-paint">アレス ダイナミックトップ</div>
+      <div class="pattern-amount">
+        <span class="yen">¥</span><span id="amountRadical">370,700</span>
+        <span class="tax">税込</span>
+      </div>
+      <details class="detail-table">
+        <summary>明細を見る</summary>
+        <div id="detailRadical"><table class="item-table"><thead><tr><th>項目</th><th style="text-align:right;">数量</th><th style="text-align:right;">金額</th></tr></thead><tbody><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【仮設工事】</td></tr><tr>
+      <td>仮設足場架払い</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>養生シート</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【共通工事】</td></tr><tr>
+      <td>高圧洗浄</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>養生・消耗部材費</td>
+      <td class="num">1 式</td>
+      <td class="num">15,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【シーリング工事】</td></tr><tr>
+      <td>外部目地シーリング撤去・打換え</td>
+      <td class="num">0 m</td>
+      <td class="num">0</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【外壁塗装】</td></tr><tr>
+      <td>下塗り：アレス ダイナミックフィラー</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>中塗り・上塗り：アレス ダイナミックトップ</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>クラック補修</td>
+      <td class="num">1 式</td>
+      <td class="num">28,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【付帯部塗装】</td></tr><tr>
+      <td>水切り板金</td>
+      <td class="num">0 m</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>竪樋・横樋</td>
+      <td class="num">1 式</td>
+      <td class="num">18,000</td>
+    </tr><tr>
+      <td>付帯部塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">25,000</td>
+    </tr><tr>
+      <td>ベランダ床FRP塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">38,000</td>
+    </tr><tr>
+      <td>雑塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">35,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【諸経費】</td></tr><tr>
+      <td>消耗部材費</td>
+      <td class="num">1 式</td>
+      <td class="num">8,000</td>
+    </tr><tr>
+      <td>諸経費</td>
+      <td class="num">1 式</td>
+      <td class="num">120,000</td>
+    </tr><tr>
+      <td>管理費</td>
+      <td class="num">1 式</td>
+      <td class="num">50,000</td>
+    </tr></tbody><tfoot>
+    <tr><td colspan="2">小計</td><td class="num">¥337,000</td></tr>
+    <tr><td colspan="2">消費税(10%)</td><td class="num">¥33,700</td></tr>
+    <tr><td colspan="2">合計</td><td class="num">¥370,700</td></tr>
+  </tfoot></table></div>
+      </details>
+    </div>
+
+    <div class="pattern-card silicon">
+      <div class="pattern-name">SILICON</div>
+      <div class="pattern-paint">コスモマイルドシリコンII</div>
+      <div class="pattern-amount">
+        <span class="yen">¥</span><span id="amountSilicon">370,700</span>
+        <span class="tax">税込</span>
+      </div>
+      <details class="detail-table">
+        <summary>明細を見る</summary>
+        <div id="detailSilicon"><table class="item-table"><thead><tr><th>項目</th><th style="text-align:right;">数量</th><th style="text-align:right;">金額</th></tr></thead><tbody><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【仮設工事】</td></tr><tr>
+      <td>仮設足場架払い</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>養生シート</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【共通工事】</td></tr><tr>
+      <td>高圧洗浄</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>養生・消耗部材費</td>
+      <td class="num">1 式</td>
+      <td class="num">15,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【シーリング工事】</td></tr><tr>
+      <td>外部目地シーリング撤去・打換え</td>
+      <td class="num">0 m</td>
+      <td class="num">0</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【外壁塗装】</td></tr><tr>
+      <td>下塗り：アレス ダイナミックフィラー</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>中塗り・上塗り：コスモマイルドシリコンII</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>クラック補修</td>
+      <td class="num">1 式</td>
+      <td class="num">28,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【付帯部塗装】</td></tr><tr>
+      <td>水切り板金</td>
+      <td class="num">0 m</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>竪樋・横樋</td>
+      <td class="num">1 式</td>
+      <td class="num">18,000</td>
+    </tr><tr>
+      <td>付帯部塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">25,000</td>
+    </tr><tr>
+      <td>ベランダ床FRP塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">38,000</td>
+    </tr><tr>
+      <td>雑塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">35,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【諸経費】</td></tr><tr>
+      <td>消耗部材費</td>
+      <td class="num">1 式</td>
+      <td class="num">8,000</td>
+    </tr><tr>
+      <td>諸経費</td>
+      <td class="num">1 式</td>
+      <td class="num">120,000</td>
+    </tr><tr>
+      <td>管理費</td>
+      <td class="num">1 式</td>
+      <td class="num">50,000</td>
+    </tr></tbody><tfoot>
+    <tr><td colspan="2">小計</td><td class="num">¥337,000</td></tr>
+    <tr><td colspan="2">消費税(10%)</td><td class="num">¥33,700</td></tr>
+    <tr><td colspan="2">合計</td><td class="num">¥370,700</td></tr>
+  </tfoot></table></div>
+      </details>
+    </div>
+
+    <div class="pattern-card fluorine">
+      <div class="pattern-name">FLUORINE</div>
+      <div class="pattern-paint">セラMフッソ</div>
+      <div class="pattern-amount">
+        <span class="yen">¥</span><span id="amountFluorine">370,700</span>
+        <span class="tax">税込</span>
+      </div>
+      <details class="detail-table">
+        <summary>明細を見る</summary>
+        <div id="detailFluorine"><table class="item-table"><thead><tr><th>項目</th><th style="text-align:right;">数量</th><th style="text-align:right;">金額</th></tr></thead><tbody><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【仮設工事】</td></tr><tr>
+      <td>仮設足場架払い</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>養生シート</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【共通工事】</td></tr><tr>
+      <td>高圧洗浄</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>養生・消耗部材費</td>
+      <td class="num">1 式</td>
+      <td class="num">15,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【シーリング工事】</td></tr><tr>
+      <td>外部目地シーリング撤去・打換え</td>
+      <td class="num">0 m</td>
+      <td class="num">0</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【外壁塗装】</td></tr><tr>
+      <td>下塗り：アレス ダイナミックシーラー マイルド</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>中塗り・上塗り：セラMフッソ</td>
+      <td class="num">0 m²</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>クラック補修</td>
+      <td class="num">1 式</td>
+      <td class="num">28,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【付帯部塗装】</td></tr><tr>
+      <td>水切り板金</td>
+      <td class="num">0 m</td>
+      <td class="num">0</td>
+    </tr><tr>
+      <td>竪樋・横樋</td>
+      <td class="num">1 式</td>
+      <td class="num">18,000</td>
+    </tr><tr>
+      <td>付帯部塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">25,000</td>
+    </tr><tr>
+      <td>ベランダ床FRP塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">38,000</td>
+    </tr><tr>
+      <td>雑塗装</td>
+      <td class="num">1 式</td>
+      <td class="num">35,000</td>
+    </tr><tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">【諸経費】</td></tr><tr>
+      <td>消耗部材費</td>
+      <td class="num">1 式</td>
+      <td class="num">8,000</td>
+    </tr><tr>
+      <td>諸経費</td>
+      <td class="num">1 式</td>
+      <td class="num">120,000</td>
+    </tr><tr>
+      <td>管理費</td>
+      <td class="num">1 式</td>
+      <td class="num">50,000</td>
+    </tr></tbody><tfoot>
+    <tr><td colspan="2">小計</td><td class="num">¥337,000</td></tr>
+    <tr><td colspan="2">消費税(10%)</td><td class="num">¥33,700</td></tr>
+    <tr><td colspan="2">合計</td><td class="num">¥370,700</td></tr>
+  </tfoot></table></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- freee送信用JSON -->
+  <div class="freee-section" id="freeeOutput" style="display:none;">
+    <h4>▎ <span id="outputHeading">なっちゃんに渡すデータ</span> <span class="stamp">STEP 2</span></h4>
+    <div style="font-size:12px; line-height:1.6;" id="outputDescription">下のJSONがクリップボードにコピーされたで。なっちゃんのチャットにそのまま貼り付けて「freee見積3パターン作って」って言えばOK。</div>
+    <div class="pre" id="jsonPreview"></div>
+  </div>
+
+</div>
+
+<!-- 固定アクションバー -->
+<div class="action-bar">
+  <div class="inner">
+    <button class="btn btn-secondary" onclick="resetForm()">リセット</button>
+    <button class="btn btn-primary" id="submitBtn" onclick="prepareSubmit()">なっちゃんに送る →</button>
+  </div>
+</div>
+
+<div class="footer-info" style="margin-bottom: 80px;">
+  NAMINOOTO ESTIMATE APP / v2.0
+</div>
+
+<script>
+// ===== 単価マスター =====
+const RATES = {
+  // 共通
+  scaffold: 750,           // 足場 m²
+  yojo_sheet: 150,         // 養生シート m²
+  caulking: 780,           // コーキング m
+  yojo_consume: 15000,     // 養生・消耗部材費 式
+  washing: 150,            // 高圧洗浄 m²
+  suikiri: 400,            // 水切り m
+  toi: 18000,              // 樋 式
+  futai: 25000,            // 付帯部 式
+  frp: 38000,              // FRP 式
+  zatsu: 35000,            // 雑塗装 式
+  crack: 28000,            // クラック 式
+  consume: 8000,           // 消耗部材費 式
+  shokei: 120000,          // 諸経費 式
+  kanri: 50000,            // 管理費 式
+  carport: 38000,          // カーポート脱着
+  bankin: 20000,           // 屋根板金 式
+  taspacer: 12000,         // タスペーサー 式
+
+  // 外壁パターン別
+  wall: {
+    radical: { primer: 500, primerName: "アレス ダイナミックフィラー", top: 1150, topName: "アレス ダイナミックトップ" },
+    silicon: { primer: 500, primerName: "アレス ダイナミックフィラー", top: 1100, topName: "コスモマイルドシリコンII" },
+    fluorine: { primer: 700, primerName: "アレス ダイナミックシーラー マイルド", top: 1700, topName: "セラMフッソ" },
+  },
+  // 屋根パターン別
+  roof: {
+    radical: { primer: 450, top: 1200, topName: "アレス ダイナミックルーフ" },
+    silicon: { primer: 450, top: 1130, topName: "スーパーシリコンルーフペイント" },
+    fluorine: { primer: 700, top: 1800, topName: "アレスクール2液F" },
+  },
+};
+
+const PATTERN_LABELS = {
+  radical: "ラジカル",
+  silicon: "シリコン",
+  fluorine: "フッ素",
+};
+
+let hasRoof = true;
+
+// ===== 初期化 =====
+document.addEventListener("DOMContentLoaded", () => {
+  // 発行日デフォルト = 今日
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const dd = String(today.getDate()).padStart(2, "0");
+  document.getElementById("issueDate").value = `${yyyy}-${mm}-${dd}`;
+
+  // 屋根あり/なしトグル
+  document.getElementById("btnRoofYes").addEventListener("click", () => setRoof(true));
+  document.getElementById("btnRoofNo").addEventListener("click", () => setRoof(false));
+
+  // 全インプット監視
+  document.querySelectorAll("input, select").forEach(el => {
+    el.addEventListener("input", calculate);
+    el.addEventListener("change", calculate);
+  });
+
+  // チェックボックス見た目
+  document.querySelectorAll(".option-item input[type='checkbox']").forEach(cb => {
+    cb.addEventListener("change", () => {
+      cb.closest(".option-item").classList.toggle("checked", cb.checked);
+      calculate();
+    });
+  });
+
+  // 備考欄ON/OFF
+  const remarkCb = document.getElementById("remarkEnabled");
+  const remarkField = document.getElementById("remarkTextField");
+  remarkCb.addEventListener("change", () => {
+    remarkField.style.display = remarkCb.checked ? "" : "none";
+  });
+
+  // 出力方式選択
+  document.querySelectorAll('input[name="outputFormat"]').forEach(r => {
+    r.addEventListener("change", updateOutputMode);
+  });
+  document.querySelectorAll('input[name="processor"]').forEach(r => {
+    r.addEventListener("change", updateOutputMode);
+  });
+
+  calculate();
+  updateOutputMode();
+});
+
+// ===== 出力方式の選択状態を反映 =====
+function getOutputConfig() {
+  const format = document.querySelector('input[name="outputFormat"]:checked')?.value || 'freee';
+  const processor = document.querySelector('input[name="processor"]:checked')?.value || 'natchan';
+  return { format, processor };
+}
+
+function updateOutputMode() {
+  const { format, processor } = getOutputConfig();
+
+  // ラジオボタンの見た目を更新
+  document.querySelectorAll('.output-mode-item').forEach(item => {
+    const radio = item.querySelector('input[type="radio"]');
+    item.classList.toggle('active', radio.checked);
+  });
+
+  // サマリーテキスト
+  const formatLabel = format === 'freee' ? 'freee見積書' : 'ODSテンプレート版';
+  const procLabel = processor === 'natchan' ? 'なっちゃん' : 'Cowork';
+  document.getElementById('outputSummaryText').textContent =
+    `${formatLabel} を ${procLabel} に処理してもらう`;
+
+  // ボタンラベル更新
+  const btnLabels = {
+    'freee-natchan': 'なっちゃんに送る →',
+    'freee-cowork':  'Coworkに送る →',
+    'ods-natchan':   'なっちゃんに送る（ODS）→',
+    'ods-cowork':    'Coworkに送る（ODS）→',
+  };
+  document.getElementById('submitBtn').textContent =
+    btnLabels[`${format}-${processor}`] || 'なっちゃんに送る →';
+
+  // 出力ヘッダー・説明文
+  const procDisp = processor === 'natchan' ? 'なっちゃん' : 'Cowork';
+  document.getElementById('outputHeading').textContent = `${procDisp}に渡すデータ`;
+
+  let desc = '';
+  if (format === 'freee') {
+    desc = `下のJSONがクリップボードにコピーされたで。${procDisp}のチャットにそのまま貼り付けて「freee見積3パターン作って」って言えばOK。`;
+  } else {
+    desc = `下の指示文がクリップボードにコピーされたで。${procDisp}のチャットにそのまま貼り付けたら、ODSテンプレ（${procDisp === 'なっちゃん' ? 'Drive上の' : 'デスクトップの'}サンプル参照）から3パターン作成するで。`;
+  }
+  document.getElementById('outputDescription').textContent = desc;
+}
+
+function setRoof(yes) {
+  hasRoof = yes;
+  document.getElementById("btnRoofYes").classList.toggle("active", yes);
+  document.getElementById("btnRoofNo").classList.toggle("active", !yes);
+  document.getElementById("rowRoof").style.display = yes ? "" : "none";
+  document.getElementById("roofManualField").style.display = yes ? "" : "none";
+  document.querySelectorAll(".roof-opt").forEach(el => {
+    el.style.display = yes ? "" : "none";
+  });
+  calculate();
+}
+
+// ===== 入力モード切替 =====
+let inputMode = 'sides'; // 'sides' | 'direct'
+
+function setInputMode(mode) {
+  inputMode = mode;
+  document.getElementById('panelSides').style.display = mode === 'sides' ? '' : 'none';
+  document.getElementById('panelDirect').style.display = mode === 'direct' ? '' : 'none';
+  document.getElementById('btnModeSides').className = 'mode-btn' + (mode === 'sides' ? ' active' : '');
+  document.getElementById('btnModeDirect').className = 'mode-btn' + (mode === 'direct' ? ' active' : '');
+  calculate();
+}
+
+// ===== 計算ロジック =====
+function calculate() {
+  const floors = parseInt(document.getElementById("floors").value, 10);
+  const openingRate = parseFloat(document.getElementById("openingRate").value);
+  const wallH = 3 * floors;
+
+  let perimeter, wallGross, wallNet, roof, caulking;
+
+  if (inputMode === 'sides') {
+    // モード1: 4辺から計算
+    const s1 = parseFloat(document.getElementById("side1").value) || 0;
+    const s2 = parseFloat(document.getElementById("side2").value) || 0;
+    const s3 = parseFloat(document.getElementById("side3").value) || 0;
+    const s4 = parseFloat(document.getElementById("side4").value) || 0;
+    const roofManual = parseFloat(document.getElementById("roofAreaManual").value) || 0;
+
+    perimeter = s1 + s2 + s3 + s4;
+    wallGross = perimeter * wallH;
+    wallNet = wallGross * (1 - openingRate);
+    const roofAuto = s1 * s3 * 1.15;
+    roof = hasRoof ? (roofManual > 0 ? roofManual : roofAuto) : 0;
+    caulking = wallGross * 1.4;
+  } else {
+    // モード2: 直接入力
+    const wallDirect = parseFloat(document.getElementById("wallDirect").value) || 0;
+    const roofDirect = parseFloat(document.getElementById("roofDirect").value) || 0;
+    const perimeterDirect = parseFloat(document.getElementById("perimeterDirect").value) || 0;
+    const caulkingManual = parseFloat(document.getElementById("caulkingDirect").value) || 0;
+
+    perimeter = perimeterDirect;
+    wallNet = wallDirect;
+    // 直接入力では「正味」を入れてもらう前提なので、グロスは控除率から逆算
+    wallGross = openingRate < 1 ? wallNet / (1 - openingRate) : wallNet;
+    roof = hasRoof ? roofDirect : 0;
+    // コーキング：手動入力があればそれ、なければ外壁(正味)×1.4で自動
+    caulking = caulkingManual > 0 ? caulkingManual : wallNet * 1.4;
+  }
+
+  const scaffold = perimeter > 0 ? (perimeter + 3.64) * (wallH + 1) : 0;
+
+  // サマリ表示
+  document.getElementById("sumPerimeter").innerHTML = `${perimeter.toFixed(2)} <span class="unit">m</span>`;
+  document.getElementById("sumWall").innerHTML = `${wallNet.toFixed(2)} <span class="unit">m²</span>`;
+  document.getElementById("sumRoof").innerHTML = `${roof.toFixed(2)} <span class="unit">m²</span>`;
+  document.getElementById("sumCaulking").innerHTML = `${caulking.toFixed(2)} <span class="unit">m</span>`;
+  document.getElementById("sumScaffold").innerHTML = `${scaffold.toFixed(2)} <span class="unit">m²</span>`;
+
+  // 3パターン計算
+  const opts = getOptions();
+  const result = {
+    quantities: {
+      perimeter: round(perimeter, 2),
+      wallNet: round(wallNet, 2),
+      wallGross: round(wallGross, 2),
+      roof: round(roof, 2),
+      caulking: round(caulking, 2),
+      scaffold: round(scaffold, 2),
+    },
+    patterns: {},
+  };
+
+  ["radical", "silicon", "fluorine"].forEach(pat => {
+    const lines = buildLineItems(pat, result.quantities, opts);
+    const subtotal = lines.reduce((a, l) => a + l.amount, 0);
+    const tax = Math.round(subtotal * 0.1);
+    const total = subtotal + tax;
+    result.patterns[pat] = { lines, subtotal, tax, total };
+
+    document.getElementById("amount" + capital(pat)).textContent = total.toLocaleString("ja-JP");
+    renderDetailTable("detail" + capital(pat), lines, subtotal, tax, total);
+  });
+
+  window._lastResult = result;
+}
+
+function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function round(n, d) { const p = Math.pow(10, d); return Math.round(n * p) / p; }
+
+function getOptions() {
+  const o = {};
+  document.querySelectorAll(".option-item input[type='checkbox']").forEach(cb => {
+    o[cb.dataset.opt] = cb.checked;
+  });
+  return o;
+}
+
+// ===== 明細生成 =====
+function buildLineItems(pattern, q, opts) {
+  const wall = RATES.wall[pattern];
+  const roof = RATES.roof[pattern];
+  const lines = [];
+
+  // 仮設工事
+  lines.push({ cat: "仮設", name: "仮設足場架払い", qty: q.scaffold, unit: "m²", price: RATES.scaffold });
+  lines.push({ cat: "仮設", name: "養生シート", qty: q.scaffold, unit: "m²", price: RATES.yojo_sheet });
+  if (opts.carport) lines.push({ cat: "仮設", name: "カーポート脱着", qty: 1, unit: "式", price: RATES.carport });
+
+  // 共通工事
+  lines.push({ cat: "共通", name: "高圧洗浄", qty: q.wallNet + q.roof, unit: "m²", price: RATES.washing });
+  lines.push({ cat: "共通", name: "養生・消耗部材費", qty: 1, unit: "式", price: RATES.yojo_consume });
+
+  // シーリング
+  lines.push({ cat: "シーリング", name: "外部目地シーリング撤去・打換え", qty: q.caulking, unit: "m", price: RATES.caulking });
+
+  // 外壁塗装
+  lines.push({ cat: "外壁塗装", name: `下塗り：${wall.primerName}`, qty: q.wallNet, unit: "m²", price: wall.primer });
+  lines.push({ cat: "外壁塗装", name: `中塗り・上塗り：${wall.topName}`, qty: q.wallNet, unit: "m²", price: wall.top });
+
+  // クラック
+  if (opts.crack) lines.push({ cat: "外壁塗装", name: "クラック補修", qty: 1, unit: "式", price: RATES.crack });
+
+  // 屋根塗装
+  if (hasRoof && q.roof > 0) {
+    lines.push({ cat: "屋根塗装", name: "下塗り", qty: q.roof, unit: "m²", price: roof.primer });
+    lines.push({ cat: "屋根塗装", name: `中塗り・上塗り：${roof.topName}`, qty: q.roof, unit: "m²", price: roof.top });
+    if (opts.bankin) lines.push({ cat: "屋根塗装", name: "屋根板金部", qty: 1, unit: "式", price: RATES.bankin });
+    if (opts.taspacer) lines.push({ cat: "屋根塗装", name: "タスペーサー", qty: 1, unit: "式", price: RATES.taspacer });
+  }
+
+  // 付帯
+  if (opts.suikiri) lines.push({ cat: "付帯", name: "水切り板金", qty: q.perimeter, unit: "m", price: RATES.suikiri });
+  if (opts.toi) lines.push({ cat: "付帯", name: "竪樋・横樋", qty: 1, unit: "式", price: RATES.toi });
+  if (opts.futai) lines.push({ cat: "付帯", name: "付帯部塗装", qty: 1, unit: "式", price: RATES.futai });
+  if (opts.frp) lines.push({ cat: "付帯", name: "ベランダ床FRP塗装", qty: 1, unit: "式", price: RATES.frp });
+  if (opts.zatsu) lines.push({ cat: "付帯", name: "雑塗装", qty: 1, unit: "式", price: RATES.zatsu });
+
+  // 諸経費
+  lines.push({ cat: "諸経費", name: "消耗部材費", qty: 1, unit: "式", price: RATES.consume });
+  lines.push({ cat: "諸経費", name: "諸経費", qty: 1, unit: "式", price: RATES.shokei });
+  lines.push({ cat: "諸経費", name: "管理費", qty: 1, unit: "式", price: RATES.kanri });
+
+  // 金額計算
+  lines.forEach(l => {
+    l.amount = Math.round(l.qty * l.price);
+  });
+
+  return lines;
+}
+
+// ===== freee送信用：カテゴリ見出し付きの明細配列を生成 =====
+// freee APIでは type:"item"(通常行) と type:"text"(見出し行) のみ使える
+function buildFreeeLines(lines) {
+  const CATEGORY_LABELS = {
+    "仮設":     "【仮設工事】",
+    "共通":     "【共通工事】",
+    "シーリング": "【シーリング工事】",
+    "外壁塗装":  "【外壁塗装】",
+    "屋根塗装":  "【屋根塗装】",
+    "付帯":     "【付帯部塗装】",
+    "諸経費":    "【諸経費】",
+  };
+  const out = [];
+  let lastCat = null;
+  lines.forEach(l => {
+    if (l.cat !== lastCat) {
+      out.push({
+        type: "text",
+        description: CATEGORY_LABELS[l.cat] || `【${l.cat}】`,
+      });
+      lastCat = l.cat;
+    }
+    out.push({
+      type: "item",
+      description: l.name,
+      qty: l.qty,
+      unit: l.unit,
+      unit_price: String(l.price),
+      amount: l.amount,
+    });
+  });
+  return out;
+}
+
+function renderDetailTable(elId, lines, subtotal, tax, total) {
+  const el = document.getElementById(elId);
+  let html = '<table class="item-table"><thead><tr><th>項目</th><th style="text-align:right;">数量</th><th style="text-align:right;">金額</th></tr></thead><tbody>';
+  const CATEGORY_LABELS = {
+    "仮設":     "【仮設工事】",
+    "共通":     "【共通工事】",
+    "シーリング": "【シーリング工事】",
+    "外壁塗装":  "【外壁塗装】",
+    "屋根塗装":  "【屋根塗装】",
+    "付帯":     "【付帯部塗装】",
+    "諸経費":    "【諸経費】",
+  };
+  let lastCat = null;
+  lines.forEach(l => {
+    if (l.cat !== lastCat) {
+      html += `<tr><td colspan="3" style="background:#f5f3ee; font-weight:700; padding:6px 4px; color:#1a1a1a;">${CATEGORY_LABELS[l.cat] || l.cat}</td></tr>`;
+      lastCat = l.cat;
+    }
+    html += `<tr>
+      <td>${l.name}</td>
+      <td class="num">${l.qty.toLocaleString("ja-JP", {maximumFractionDigits: 2})} ${l.unit}</td>
+      <td class="num">${l.amount.toLocaleString("ja-JP")}</td>
+    </tr>`;
+  });
+  html += `</tbody><tfoot>
+    <tr><td colspan="2">小計</td><td class="num">¥${subtotal.toLocaleString("ja-JP")}</td></tr>
+    <tr><td colspan="2">消費税(10%)</td><td class="num">¥${tax.toLocaleString("ja-JP")}</td></tr>
+    <tr><td colspan="2">合計</td><td class="num">¥${total.toLocaleString("ja-JP")}</td></tr>
+  </tfoot></table>`;
+  el.innerHTML = html;
+}
+
+// ===== なっちゃん送信用ペイロード生成 =====
+function prepareSubmit() {
+  const name = document.getElementById("customerName").value.trim();
+  const tel = document.getElementById("customerTel").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const addr = document.getElementById("customerAddr").value.trim();
+  const issueDate = document.getElementById("issueDate").value;
+
+  if (!name) {
+    alert("お客様のお名前を入力してください！");
+    document.getElementById("customerName").focus();
+    return;
+  }
+
+  // メアド形式チェック（入力されている場合のみ）
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!confirm("メールアドレスの形式が怪しいで。\n「" + email + "」\nこのまま進める？")) {
+      document.getElementById("customerEmail").focus();
+      return;
+    }
+  }
+
+  // 入力モード別バリデーション
+  if (inputMode === 'sides') {
+    const s1 = parseFloat(document.getElementById("side1").value) || 0;
+    const s2 = parseFloat(document.getElementById("side2").value) || 0;
+    const s3 = parseFloat(document.getElementById("side3").value) || 0;
+    const s4 = parseFloat(document.getElementById("side4").value) || 0;
+    if (s1 + s2 + s3 + s4 === 0) {
+      alert("4辺の長さを入力してください！");
+      document.getElementById("side1").focus();
+      return;
+    }
+  } else {
+    const wallDirect = parseFloat(document.getElementById("wallDirect").value) || 0;
+    const perimeterDirect = parseFloat(document.getElementById("perimeterDirect").value) || 0;
+    if (wallDirect === 0) {
+      alert("外壁面積を入力してください！");
+      document.getElementById("wallDirect").focus();
+      return;
+    }
+    if (perimeterDirect === 0) {
+      alert("外周を入力してください！（足場計算に必須です）");
+      document.getElementById("perimeterDirect").focus();
+      return;
+    }
+  }
+
+  // 有効期限 = 発行日 + 30日
+  const issue = new Date(issueDate);
+  const expire = new Date(issue.getTime() + 30 * 24 * 60 * 60 * 1000);
+  const expireStr = `${expire.getFullYear()}-${String(expire.getMonth()+1).padStart(2,"0")}-${String(expire.getDate()).padStart(2,"0")}`;
+
+  // 工事名称
+  const titleSuffix = hasRoof ? "外壁・屋根塗装工事" : "外部塗装・シーリング工事";
+
+  // 備考
+  const remarkEnabled = document.getElementById("remarkEnabled").checked;
+  const remarkText = remarkEnabled ? document.getElementById("remarkText").value.trim() : "";
+
+  // 各パターンの freee送信用明細（カテゴリ見出し付き）も生成
+  const r = window._lastResult;
+  const radicalFreee = buildFreeeLines(r.patterns.radical.lines);
+  const siliconFreee = buildFreeeLines(r.patterns.silicon.lines);
+  const fluorineFreee = buildFreeeLines(r.patterns.fluorine.lines);
+
+  // Gmail下書き本文（個人客向け・丁寧）
+  const radTotal = r.patterns.radical.total.toLocaleString("ja-JP");
+  const silTotal = r.patterns.silicon.total.toLocaleString("ja-JP");
+  const fluTotal = r.patterns.fluorine.total.toLocaleString("ja-JP");
+  const constructionLabel = hasRoof ? "外壁・屋根塗装工事" : "外部塗装・シーリング工事";
+
+  const gmailBody =
+`${name}様
+
+お世話になっております。
+株式会社ナミノオトの村上です。
+
+この度はお見積もりのご依頼をいただき、誠にありがとうございます。
+${constructionLabel}につきまして、3パターンのお見積書をお送りいたします。
+
+────────────────────
+■ お見積もり概要
+────────────────────
+①ラジカル塗料（耐用年数 約12〜15年）
+　¥${radTotal}（税込）
+
+②シリコン塗料（耐用年数 約10〜12年）
+　¥${silTotal}（税込）
+
+③フッ素塗料（耐用年数 約15〜20年）
+　¥${fluTotal}（税込）
+
+詳細は添付の見積書をご確認ください。
+ご不明な点やご相談などございましたら、お気軽にご連絡ください。
+
+何卒よろしくお願い申し上げます。`;
+
+  const gmailSubject = `${name}様邸 ${constructionLabel} お見積書（3プラン）`;
+
+  // モード別の入力情報を construction に格納
+  let constructionInput;
+  if (inputMode === 'sides') {
+    const s1 = parseFloat(document.getElementById("side1").value) || 0;
+    const s2 = parseFloat(document.getElementById("side2").value) || 0;
+    const s3 = parseFloat(document.getElementById("side3").value) || 0;
+    const s4 = parseFloat(document.getElementById("side4").value) || 0;
+    constructionInput = {
+      inputMode: "sides",
+      sides: { s1, s2, s3, s4 },
+    };
+  } else {
+    constructionInput = {
+      inputMode: "direct",
+      directInput: {
+        wallArea: parseFloat(document.getElementById("wallDirect").value) || 0,
+        roofArea: parseFloat(document.getElementById("roofDirect").value) || 0,
+        perimeter: parseFloat(document.getElementById("perimeterDirect").value) || 0,
+        caulkingManual: parseFloat(document.getElementById("caulkingDirect").value) || 0,
+      },
+    };
+  }
+
+  // 出力方式の選択を取得
+  const outputConfig = getOutputConfig();
+
+  const payload = {
+    meta: {
+      app: "naminooto-estimate-3pattern",
+      version: "2.0",
+      generatedAt: new Date().toISOString(),
+    },
+    output: {
+      format: outputConfig.format,        // "freee" or "ods"
+      processor: outputConfig.processor,  // "natchan" or "cowork"
+    },
+    customer: {
+      name: name,
+      partnerName: name + "様",
+      tel: tel,
+      email: email,
+      address: addr,
+    },
+    issueDate: issueDate,
+    expireDate: expireStr,
+    construction: {
+      hasRoof: hasRoof,
+      floors: parseInt(document.getElementById("floors").value, 10),
+      openingRate: parseFloat(document.getElementById("openingRate").value),
+      ...constructionInput,
+    },
+    quantities: r.quantities,
+    remark: remarkText,
+    patterns: {
+      radical: {
+        title: `ラジカル塗料 ${titleSuffix}`,
+        ...r.patterns.radical,
+        freeeLines: radicalFreee,
+      },
+      silicon: {
+        title: `シリコン塗料 ${titleSuffix}`,
+        ...r.patterns.silicon,
+        freeeLines: siliconFreee,
+      },
+      fluorine: {
+        title: `フッ素塗料 ${titleSuffix}`,
+        ...r.patterns.fluorine,
+        freeeLines: fluorineFreee,
+      },
+    },
+    drive: {
+      parentFolderId: "1oP9soJXsggaTYXtmyto4ZMbexBQEv2Hh",
+      parentFolderName: "日本戸建管理",
+      targetSubfolder: name + "様",
+    },
+    gmail: {
+      to: email,
+      subject: gmailSubject,
+      body: gmailBody,
+    },
+  };
+
+  // ODSモードのときは「参考ファイル」情報も付与
+  if (outputConfig.format === 'ods') {
+    const sampleFiles = hasRoof
+      ? {
+          person: "藤岡様",
+          basis: "外壁＋屋根",
+          files: [
+            "_ラジカル_藤岡様_外壁_屋根塗装お見積り.ods",
+            "_シリコン_藤岡様_外壁_屋根塗装お見積り.ods",
+            "_フッ素_藤岡様_外壁_屋根塗装お見積り.ods",
+          ],
+        }
+      : {
+          person: "波多野様",
+          basis: "外壁のみ",
+          files: [
+            "_ラジカル_波多野様_外壁メンテナンス工事お見積り.ods",
+            "_シリコン_波多野様_外壁メンテナンス工事お見積り.ods",
+            "_フッ素_波多野様_外壁メンテナンス工事お見積り.ods",
+          ],
+        };
+
+    payload.odsTemplate = {
+      sampleBasis: sampleFiles.basis,
+      samplePerson: sampleFiles.person,
+      sampleFiles: sampleFiles.files,
+      desktopPath: "C:\\Users\\masac\\Desktop\\クロード塗装見積もりサンプル\\",
+      drivePath: "日本戸建管理/_テンプレート_見積もりサンプル/",
+      outputFileNames: hasRoof
+        ? [
+            `【ラジカル】${name}様_外壁_屋根塗装お見積り.ods`,
+            `【シリコン】${name}様_外壁_屋根塗装お見積り.ods`,
+            `【フッ素】${name}様_外壁_屋根塗装お見積り.ods`,
+          ]
+        : [
+            `【ラジカル】${name}様_外壁メンテナンス工事お見積り.ods`,
+            `【シリコン】${name}様_外壁メンテナンス工事お見積り.ods`,
+            `【フッ素】${name}様_外壁メンテナンス工事お見積り.ods`,
+          ],
+    };
+  }
+
+  // 出力テキストを生成（freee=JSON / ODS=指示文+JSON）
+  let outputText = '';
+  if (outputConfig.format === 'freee') {
+    // freeeはJSONそのまま
+    outputText = JSON.stringify(payload, null, 2);
+  } else {
+    // ODSは人間可読の指示文＋JSON
+    outputText = buildOdsInstruction(payload);
+  }
+
+  // 表示
+  document.getElementById("freeeOutput").style.display = "block";
+  document.getElementById("jsonPreview").textContent = outputText;
+
+  // クリップボードコピー
+  const procDisp = outputConfig.processor === 'natchan' ? 'なっちゃん' : 'Cowork';
+  const formatDisp = outputConfig.format === 'freee' ? 'freee見積3パターン' : 'ODS見積3パターン';
+  const cmdHint = outputConfig.format === 'freee'
+    ? `「これで${formatDisp}作って」`
+    : `「これで${formatDisp}作って」`;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(outputText).then(() => {
+      alert(`✓ ${procDisp}に渡すデータをクリップボードにコピーしたで！\n\nそのまま${procDisp}のチャットに貼り付けて${cmdHint}って言うてや。`);
+    }).catch(() => {
+      window._lastPayload = payload;
+      alert("コピーに失敗。下の内容を手動でコピーしてや。");
+    });
+  } else {
+    window._lastPayload = payload;
+    alert(`下の内容をコピーして${procDisp}に渡してや。`);
+  }
+
+  document.getElementById("freeeOutput").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ===== ODS用の指示文生成（人間可読 + 構造化データ） =====
+function buildOdsInstruction(p) {
+  const c = p.customer;
+  const ods = p.odsTemplate;
+  const procLabel = p.output.processor === 'natchan' ? 'なっちゃん' : 'Cowork';
+  const pathLine = p.output.processor === 'natchan'
+    ? `Drive: ${ods.drivePath}`
+    : `デスクトップ: ${ods.desktopPath}`;
+  const skillName = 'naminooto-estimate';
+
+  const lines = [];
+  lines.push(`【ODSテンプレ見積依頼】株式会社ナミノオト`);
+  lines.push(`処理担当: ${procLabel} / 使用スキル: ${skillName}`);
+  lines.push(``);
+  lines.push(`以下の情報でODSテンプレートから3パターン見積書を作成してください。`);
+  lines.push(``);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【参考ファイル】※「${ods.sampleBasis}」のサンプル（${ods.samplePerson}邸）`);
+  lines.push(`場所: ${pathLine}`);
+  ods.sampleFiles.forEach(f => lines.push(`・${f}`));
+  lines.push(``);
+  lines.push(`上記3ファイルのフォーマット・書式・シート構成を`);
+  lines.push(`そのまま踏襲してください。`);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【お客様情報】`);
+  lines.push(`　お客様名: ${c.name}様`);
+  lines.push(`　住所　　: ${c.address || '（未入力）'}`);
+  lines.push(`　TEL　　 : ${c.tel || '（未入力）'}`);
+  lines.push(`　Email　 : ${c.email || '（未入力）'}`);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【工事概要】`);
+  lines.push(`　工事名称: ${p.construction.hasRoof ? '外壁・屋根塗装工事' : '外部塗装・シーリング工事'}`);
+  lines.push(`　発行日　: ${p.issueDate}`);
+  lines.push(`　有効期限: ${p.expireDate}`);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【数量】`);
+  lines.push(`　外壁面積　: ${p.quantities.wallNet} ㎡（正味）`);
+  if (p.construction.hasRoof) {
+    lines.push(`　屋根面積　: ${p.quantities.roof} ㎡`);
+  }
+  lines.push(`　シーリング: ${p.quantities.caulking} m`);
+  lines.push(`　足場面積　: ${p.quantities.scaffold} ㎡`);
+  lines.push(`　外周　　　: ${p.quantities.perimeter} m`);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【3パターン金額（税込）】`);
+  lines.push(`　ラジカル: ¥${p.patterns.radical.total.toLocaleString('ja-JP')}`);
+  lines.push(`　シリコン: ¥${p.patterns.silicon.total.toLocaleString('ja-JP')}`);
+  lines.push(`　フッ素　: ¥${p.patterns.fluorine.total.toLocaleString('ja-JP')}`);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【出力ファイル名】`);
+  ods.outputFileNames.forEach(f => lines.push(`・${f}`));
+  lines.push(``);
+  lines.push(`【保存先】`);
+  lines.push(`　Drive: ${p.drive.parentFolderName}/${p.drive.targetSubfolder}/`);
+  if (p.output.processor === 'cowork') {
+    lines.push(`　ローカル: デスクトップにも保存`);
+  }
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【備考】`);
+  lines.push(`　${p.remark || '（なし）'}`);
+  lines.push(``);
+  if (p.gmail.to) {
+    lines.push(`【完了後】Gmail下書きも作成してください`);
+    lines.push(`　宛先: ${p.gmail.to}`);
+    lines.push(`　件名: ${p.gmail.subject}`);
+  } else {
+    lines.push(`【完了後】Gmail下書きを作成してください（宛先は空欄でOK）`);
+    lines.push(`　件名: ${p.gmail.subject}`);
+  }
+  lines.push(``);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`【参考: 構造化データ（明細・金額の完全版）】`);
+  lines.push(`以下のJSONに3パターン分の明細・金額が完全な形で入っているので、`);
+  lines.push(`ODSテンプレに値を流し込むときの一次情報として使ってください。`);
+  lines.push(``);
+  lines.push('```json');
+  lines.push(JSON.stringify(p, null, 2));
+  lines.push('```');
+
+  return lines.join('\n');
+}
+
+function resetForm() {
+  if (!confirm("入力内容をリセットするで。ええ？")) return;
+  document.querySelectorAll("input[type='text'], input[type='tel'], input[type='number']").forEach(el => el.value = "");
+  document.querySelectorAll(".option-item input[type='checkbox']").forEach(cb => {
+    if (["carport"].includes(cb.dataset.opt)) {
+      cb.checked = false;
+    } else {
+      cb.checked = true;
+    }
+    cb.closest(".option-item").classList.toggle("checked", cb.checked);
+  });
+  document.getElementById("floors").value = "2";
+  document.getElementById("openingRate").value = "0.10";
+  setRoof(true);
+  document.getElementById("freeeOutput").style.display = "none";
+  // 発行日は今日にリセット
+  const today = new Date();
+  document.getElementById("issueDate").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  calculate();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+
+
+
+<script>
+// Service Worker 登録
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[PWA] SW registered:', reg.scope))
+      .catch(err => console.warn('[PWA] SW registration failed:', err));
+  });
+}
+</script>
+</body></html>

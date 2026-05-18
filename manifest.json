@@ -1,0 +1,33 @@
+{
+  "name": "ナミノオト見積アプリ",
+  "short_name": "見積",
+  "description": "株式会社ナミノオトの3パターン見積アプリ（ラジカル／シリコン／フッ素）。物件情報と項目を入力してJSONを生成。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3ee",
+  "theme_color": "#1a1a1a",
+  "lang": "ja",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
